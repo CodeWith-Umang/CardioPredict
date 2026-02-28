@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F8F8F8;
+    /* Soft White */
+    --foreground: #1A0B0E;
+    /* Deep dark text */
+
+    --card: rgba(255, 255, 255, 0.85);
+    /* Slightly transparent white for glass effect */
+    --card-foreground: #1A0B0E;
+
+    --primary: #C21833;
+    /* Soft Rose Red */
+    --primary-hover: #A5142B;
+    --primary-foreground: #FFFFFF;
+
+    --muted: #FDE8EC;
+    /* Very light pink/red for muted backgrounds */
+    --muted-foreground: #6B4E53;
+    /* Subdued dark red/brown */
+
+    --border: #E8D5D8;
+    /* Soft border matching the theme */
+    --input: #E8D5D8;
+    --ring: #C21833;
+
+    --destructive: #E11D48;
+    --destructive-foreground: #FFFFFF;
+
+    --accent: #D4AF37;
+    /* Subtle Gold */
+    --accent-foreground: #1A0B0E;
+
+    --bg-gradient-start: #FFFFFF;
+    --bg-gradient-end: #F0E6E8;
+  }
+
+  .dark {
+    --background: #0F0F14;
+    /* Deep dark background */
+    --foreground: #F5F5F5;
+    /* Soft White */
+
+    --card: rgba(30, 15, 20, 0.6);
+    /* Very dark reddish-brown glass card */
+    --card-foreground: #F5F5F5;
+
+    --primary: #8B0000;
+    /* Deep Crimson */
+    --primary-hover: #B22222;
+    /* Firebrick / Lighter Crimson for hover */
+    --primary-foreground: #FFFFFF;
+
+    --muted: #2A181C;
+    /* Dark muted area */
+    --muted-foreground: #A89B9D;
+    /* Light greyish red text */
+
+    --border: #3D2227;
+    /* Dark reddish border */
+    --input: #3D2227;
+    --ring: #8B0000;
+
+    --destructive: #EF4444;
+    /* Standard red for errors in dark mode */
+    --destructive-foreground: #FFFFFF;
+
+    --accent: #D4AF37;
+    /* Subtle Gold */
+    --accent-foreground: #0F0F14;
+
+    --bg-gradient-start: #0A0A0E;
+    --bg-gradient-end: #1A1012;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground tracking-tight antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-xl;
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+}

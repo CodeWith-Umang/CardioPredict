@@ -1,0 +1,55 @@
+# Hosting Guide - CardioPrediction AI
+
+Your project is fully configured for Render. Since we've already created a [render.yaml](file:///c:/Users/Admin/Desktop/Sem-6/ML/diseas/render.yaml) file, you can use **Render Blueprints** to deploy both the frontend and backend automatically.
+
+## Prerequisites
+1.  **GitHub / GitLab Repo**: Your project folder (diseas) must be uploaded to a GitHub or GitLab repository.
+2.  **Render Account**: Create a free account at [render.com](https://render.com).
+
+## Deployment Steps
+
+### Step 1: Push Code to GitHub
+Ensure all files, including [render.yaml](file:///c:/Users/Admin/Desktop/Sem-6/ML/diseas/render.yaml), [backend/requirements.txt](file:///c:/Users/Admin/Desktop/Sem-6/ML/diseas/backend/requirements.txt), and `frontend/dist` (wait, not dist, just the source) are pushed to your repository.
+```bash
+git init
+git add .
+git commit -m "Add hosting configuration and branding"
+git remote add origin YOUR_REPO_URL
+git push -u origin main
+```
+
+### Step 2: Create a Blueprint on Render
+1.  Log in to your **Render Dashboard**.
+2.  Click the **"New +"** button and select **"Blueprint"**.
+3.  Connect your GitHub/GitLab account and select your **diseas** repository.
+4.  Render will automatically detect the `render.yaml` file.
+5.  Give your group a name (e.g., `cardio-ai-platform`) and click **"Apply"**.
+
+### Step 3: Wait for Build
+- Render will start building the **Backend** (Flask) and the **Frontend** (Vite).
+- The Backend usually finishes first. 
+- **Important**: Once the backend is live, note its URL (e.g., `https://cardio-backend-xxxx.onrender.com`).
+
+### Step 4: Update Frontend API URL (If needed)
+In the `render.yaml` I provided, I used `https://cardio-backend.onrender.com/api`. 
+1.  If Render gives your backend a different name, go to the **Cardio-Frontend Settings** on Render.
+2.  Go to the **Environment** tab.
+3.  Update the `VITE_API_BASE_URL` to match your actual backend URL + `/api`.
+4.  Re-deploy the frontend.
+
+## Local Verification before Push
+Before you push, make sure the backend is working with the production dependency file:
+```bash
+cd backend
+pip install -r requirements.txt
+python app.py
+```
+
+And for the frontend:
+```bash
+cd frontend
+npm run build
+```
+
+## Need Help?
+If you encounter any build errors on Render, check the **"Deploy Logs"** in the Render dashboard. Usually, it's just a missing environment variable or a small dependency version mismatch.

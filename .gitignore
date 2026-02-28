@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Build & Dist
+dist/
+dist-ssr/
+build/
+*.egg-info/
+
+# Data & Notebooks (Prevent leaking datasets or personal notes)
+*.csv
+*.json
+!package.json
+!render.yaml
+.ipynb_checkpoints/
+
+# System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
